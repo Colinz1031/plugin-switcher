@@ -5,8 +5,8 @@ import {
 } from '@modelcontextprotocol/ext-apps';
 
 const LANG_OPTIONS = [
-  ['zh', '中文'],
   ['en', 'English'],
+  ['zh', '中文'],
   ['ja', '日本語'],
   ['es', 'Español'],
   ['fr', 'Français'],
@@ -461,7 +461,7 @@ const ui = {
 const app = new App({ name: 'Plugin Switcher', version: '1.0.0' }, {});
 
 function t() {
-  return TEXT[ui.state?.lang] || TEXT.zh;
+  return TEXT[ui.state?.lang] || TEXT.en;
 }
 
 function el(tag, attrs = {}, ...children) {
@@ -618,13 +618,13 @@ function isPresetMatched(preset, globalPlugins) {
 }
 
 function presetDisplayName(preset) {
-  const lang = ui.state?.lang || 'zh';
-  return preset.labels?.[lang]?.[0] || preset.labels?.zh?.[0] || preset.name;
+  const lang = ui.state?.lang || 'en';
+  return preset.labels?.[lang]?.[0] || preset.labels?.en?.[0] || preset.name;
 }
 
 function presetDisplayDesc(preset) {
-  const lang = ui.state?.lang || 'zh';
-  return preset.labels?.[lang]?.[1] || preset.labels?.zh?.[1] || preset.description;
+  const lang = ui.state?.lang || 'en';
+  return preset.labels?.[lang]?.[1] || preset.labels?.en?.[1] || preset.description;
 }
 
 function renderHeader() {
@@ -664,7 +664,7 @@ function renderHeader() {
         'select',
         {
           class: 'lang-select',
-          value: ui.state.lang || 'zh',
+          value: ui.state.lang || 'en',
           disabled: Boolean(ui.busyKey),
           'aria-label': 'Language',
           onChange: (e) => callTool('app_set_ui_prefs', { lang: e.target.value }, 'lang'),

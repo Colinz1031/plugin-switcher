@@ -239,7 +239,7 @@ async function loadPersistentState(paths) {
   const raw = await readJsonSafe(paths.statePath, {});
   const state = raw && typeof raw === 'object' ? raw : {};
   return {
-    lang: SUPPORTED_LANGS.has(state.lang) ? state.lang : 'zh',
+    lang: SUPPORTED_LANGS.has(state.lang) ? state.lang : 'en',
     customPresets: Array.isArray(state.customPresets) ? state.customPresets : [],
     customProjects: Array.isArray(state.customProjects) ? state.customProjects : [],
     projectPresetBindings:
@@ -631,8 +631,8 @@ function buildPresetsList(globalPlugins, persistentState) {
       : [...new Set(p.enabledDirs.filter((d) => installedDirs.has(d)).concat(installedDirs.has(SELF_PLUGIN_DIR) ? [SELF_PLUGIN_DIR] : []))];
     return {
       id: p.id,
-      name: p.labels.zh[0],
-      description: p.labels.zh[1],
+      name: p.labels.en[0],
+      description: p.labels.en[1],
       labels: p.labels,
       builtin: true,
       enabledDirs: resolvedDirs,

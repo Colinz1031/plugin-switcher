@@ -119,9 +119,9 @@ try {
     true,
   );
 
-  // Verify default language is zh and all 5 languages switch cleanly
-  assert.equal(openRes.structuredContent.state.lang, 'zh');
-  for (const lang of ['ja', 'es', 'fr', 'en', 'zh']) {
+  // Verify default language is en and all 5 languages switch cleanly
+  assert.equal(openRes.structuredContent.state.lang, 'en');
+  for (const lang of ['zh', 'ja', 'es', 'fr', 'en']) {
     const langRes = await rpc('tools/call', { name: 'app_set_ui_prefs', arguments: { lang } });
     assert.ok(!langRes.isError, `Switching to ${lang} must succeed`);
     assert.equal(langRes.structuredContent.lang, lang);
