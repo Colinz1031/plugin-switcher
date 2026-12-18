@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+# dist/ is intentionally committed so `agy plugin install <repo-url>` works without a build step

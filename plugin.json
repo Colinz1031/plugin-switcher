@@ -1,0 +1,15 @@
+{
+  "name": "plugin-switcher",
+  "displayName": "Plugin Switcher",
+  "version": "1.0.0",
+  "author": "Colinz1031",
+  "homepage": "https://github.com/Colinz1031/plugin-switcher",
+  "repository": "https://github.com/Colinz1031/plugin-switcher",
+  "description": "Visual MCP App for switching Antigravity plugins by project (.agents/plugins.json), global presets, and shared plugin pool.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Plugin Switcher panel",
+    "Show my active plugins and presets",
+    "Configure project-scoped plugins"
+  ]
+}
