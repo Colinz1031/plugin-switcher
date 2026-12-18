@@ -400,7 +400,7 @@ registerAppTool(
     title: 'Update UI Preferences',
     description: 'Internal UI tool to persist UI language preference.',
     inputSchema: {
-      lang: z.enum(['zh', 'en']),
+      lang: z.enum(['zh', 'en', 'ja', 'es', 'fr']),
     },
     _meta: APP_ONLY_META,
   },

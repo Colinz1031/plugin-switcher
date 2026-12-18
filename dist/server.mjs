@@ -28848,40 +28848,53 @@ var SELF_PLUGIN_DIR = "plugin-switcher";
 var PROTECTED_POOL_DIRS = /* @__PURE__ */ new Set(["agy-fast", "agy-powertools", SELF_PLUGIN_DIR]);
 var POOL_CONFIG_PATH = "~/.gemini/plugin-pool";
 var SAFE_DIR_RE = /^[a-zA-Z0-9._-]+$/;
+var SUPPORTED_LANGS = /* @__PURE__ */ new Set(["zh", "en", "ja", "es", "fr"]);
 var BUILTIN_PRESETS = [
   {
     id: "builtin-minimal",
-    name: "\u7CBE\u7B80\u5E95\u5EA7",
-    nameEn: "Minimal Base",
-    description: "\u53EA\u4FDD\u7559\u52A0\u901F\u4E0E\u57FA\u7840\u589E\u5F3A\uFF0CToken \u5360\u7528\u6700\u4F4E\u3001\u7F13\u5B58\u547D\u4E2D\u7387\u6700\u9AD8",
-    descriptionEn: "Core acceleration & powertools only \u2014 lowest context overhead",
+    labels: {
+      zh: ["\u7CBE\u7B80\u5E95\u5EA7", "\u53EA\u4FDD\u7559\u52A0\u901F\u4E0E\u57FA\u7840\u589E\u5F3A\uFF0CToken \u5360\u7528\u6700\u4F4E\u3001\u7F13\u5B58\u547D\u4E2D\u7387\u6700\u9AD8"],
+      en: ["Minimal Base", "Core acceleration & powertools only \u2014 lowest context overhead"],
+      ja: ["\u6700\u5C0F\u69CB\u6210", "\u9AD8\u901F\u5316\u3068\u57FA\u672C\u62E1\u5F35\u306E\u307F\u3002\u30B3\u30F3\u30C6\u30AD\u30B9\u30C8\u6D88\u8CBB\u3092\u6700\u5C0F\u9650\u306B\u6291\u3048\u307E\u3059"],
+      es: ["Base M\xEDnima", "Solo aceleraci\xF3n y herramientas base: menor consumo de contexto"],
+      fr: ["Base Minimale", "Acc\xE9l\xE9ration et outils de base uniquement \u2014 surcharge minimale"]
+    },
     builtin: true,
     enabledDirs: ["agy-fast", "agy-powertools", SELF_PLUGIN_DIR]
   },
   {
     id: "builtin-coding",
-    name: "\u5DE5\u7A0B\u5F00\u53D1",
-    nameEn: "Engineering & Dev",
-    description: "\u7F16\u7801\u89C4\u5212\u3001\u4EE3\u7801\u5BA1\u67E5\u3001\u6700\u65B0\u6587\u6863\u67E5\u8BE2\u4E0E\u67B6\u6784\u8BC4\u5BA1",
-    descriptionEn: "Conductor, Context7, Ponytail, and EGM review suite",
+    labels: {
+      zh: ["\u5DE5\u7A0B\u5F00\u53D1", "\u7F16\u7801\u89C4\u5212\u3001\u4EE3\u7801\u5BA1\u67E5\u3001\u6700\u65B0\u6587\u6863\u67E5\u8BE2\u4E0E\u67B6\u6784\u8BC4\u5BA1"],
+      en: ["Engineering & Dev", "Conductor, Context7, Ponytail, and EGM review suite"],
+      ja: ["\u958B\u767A\u30FB\u8A2D\u8A08", "Conductor\u30FBContext7\u30FBPonytail\u30FBEGM \u30EC\u30D3\u30E5\u30FC\u4E00\u5F0F"],
+      es: ["Ingenier\xEDa y Dev", "Conductor, Context7, Ponytail y revisi\xF3n EGM"],
+      fr: ["Ing\xE9nierie & Dev", "Conductor, Context7, Ponytail et revue EGM"]
+    },
     builtin: true,
     enabledDirs: ["agy-fast", "agy-powertools", SELF_PLUGIN_DIR, "conductor", "context7", "ponytail", "egm"]
   },
   {
     id: "builtin-frontend",
-    name: "\u524D\u7AEF\u4E0E\u8C03\u8BD5",
-    nameEn: "Frontend & DevTools",
-    description: "\u6D4F\u89C8\u5668\u6027\u80FD/\u65E0\u969C\u788D/Cookie \u8C03\u8BD5\u4E0E\u6846\u67B6\u6587\u6863",
-    descriptionEn: "Chrome DevTools skills, Context7, and Ponytail",
+    labels: {
+      zh: ["\u524D\u7AEF\u4E0E\u8C03\u8BD5", "\u6D4F\u89C8\u5668\u6027\u80FD/\u65E0\u969C\u788D/Cookie \u8C03\u8BD5\u4E0E\u6846\u67B6\u6587\u6863"],
+      en: ["Frontend & DevTools", "Chrome DevTools skills, Context7, and Ponytail"],
+      ja: ["\u30D5\u30ED\u30F3\u30C8\u30FB\u30C7\u30D0\u30C3\u30B0", "Chrome DevTools\u30FBContext7\u30FBPonytail"],
+      es: ["Frontend y DevTools", "Habilidades de Chrome DevTools, Context7 y Ponytail"],
+      fr: ["Frontend & DevTools", "Outils Chrome DevTools, Context7 et Ponytail"]
+    },
     builtin: true,
     enabledDirs: ["agy-fast", "agy-powertools", SELF_PLUGIN_DIR, "chrome-devtools-plugin", "context7", "ponytail"]
   },
   {
     id: "builtin-research",
-    name: "\u79D1\u7814\u4E0E\u5199\u4F5C",
-    nameEn: "Research & Obsidian",
-    description: "\u5B66\u672F\u6587\u732E\u68C0\u7D22\u3001\u5F15\u7528\u6838\u67E5\u3001Obsidian \u7B14\u8BB0\u4E0E\u6587\u6863\u5BA1\u6821",
-    descriptionEn: "Scientific literature, Obsidian, and EGM document review",
+    labels: {
+      zh: ["\u79D1\u7814\u4E0E\u5199\u4F5C", "\u5B66\u672F\u6587\u732E\u68C0\u7D22\u3001\u5F15\u7528\u6838\u67E5\u3001Obsidian \u7B14\u8BB0\u4E0E\u6587\u6863\u5BA1\u6821"],
+      en: ["Research & Obsidian", "Scientific literature, Obsidian, and EGM document review"],
+      ja: ["\u7814\u7A76\u30FB\u57F7\u7B46", "\u5B66\u8853\u6587\u732E\u691C\u7D22\u30FB\u5F15\u7528\u30C1\u30A7\u30C3\u30AF\u30FBObsidian\u30FBEGM \u6587\u66F8\u30EC\u30D3\u30E5\u30FC"],
+      es: ["Investigaci\xF3n y Obsidian", "Literatura cient\xEDfica, Obsidian y revisi\xF3n documental EGM"],
+      fr: ["Recherche & Obsidian", "Litt\xE9rature scientifique, Obsidian et revue documentaire EGM"]
+    },
     builtin: true,
     enabledDirs: [
       "agy-fast",
@@ -28895,19 +28908,25 @@ var BUILTIN_PRESETS = [
   },
   {
     id: "builtin-workspace",
-    name: "\u77E5\u8BC6\u5E93\u4E0E\u529E\u516C",
-    nameEn: "Obsidian & Google",
-    description: "Obsidian \u4ED3\u5E93\u3001Google Drive\u3001Gmail \u4E0E Gemini API \u5F00\u53D1",
-    descriptionEn: "Obsidian, Google Drive, Gmail, and Gemini API tools",
+    labels: {
+      zh: ["\u77E5\u8BC6\u5E93\u4E0E\u529E\u516C", "Obsidian \u4ED3\u5E93\u3001Google Drive\u3001Gmail \u4E0E Gemini API \u5F00\u53D1"],
+      en: ["Obsidian & Google", "Obsidian, Google Drive, Gmail, and Gemini API tools"],
+      ja: ["\u30CA\u30EC\u30C3\u30B8\u30FBGoogle\u9023\u643A", "Obsidian\u30FBGoogle Drive\u30FBGmail\u30FBGemini API \u30C4\u30FC\u30EB"],
+      es: ["Obsidian y Google", "Herramientas de Obsidian, Google Drive, Gmail y Gemini API"],
+      fr: ["Obsidian & Google", "Outils Obsidian, Google Drive, Gmail et Gemini API"]
+    },
     builtin: true,
     enabledDirs: ["agy-fast", "agy-powertools", SELF_PLUGIN_DIR, "obsidian", "gdrive", "gmail", "gemini-api"]
   },
   {
     id: "builtin-all",
-    name: "\u5168\u91CF\u5F00\u542F",
-    nameEn: "All Installed",
-    description: "\u542F\u7528\u5F53\u524D\u5168\u5C40\u76EE\u5F55\u4E0B\u7684\u5168\u90E8\u5DF2\u5B89\u88C5\u63D2\u4EF6",
-    descriptionEn: "Enable every plugin installed in global directory",
+    labels: {
+      zh: ["\u5168\u91CF\u5F00\u542F", "\u542F\u7528\u5F53\u524D\u5168\u5C40\u76EE\u5F55\u4E0B\u7684\u5168\u90E8\u5DF2\u5B89\u88C5\u63D2\u4EF6"],
+      en: ["All Installed", "Enable every plugin installed in global directory"],
+      ja: ["\u3059\u3079\u3066\u6709\u52B9", "\u30B0\u30ED\u30FC\u30D0\u30EB\u30C7\u30A3\u30EC\u30AF\u30C8\u30EA\u5185\u306E\u5168\u30D7\u30E9\u30B0\u30A4\u30F3\u3092\u6709\u52B9\u5316"],
+      es: ["Todo Activado", "Activa todos los plugins instalados en el directorio global"],
+      fr: ["Tout Activer", "Active tous les plugins install\xE9s dans le dossier global"]
+    },
     builtin: true,
     matchAll: true,
     enabledDirs: []
@@ -29040,7 +29059,7 @@ async function loadPersistentState(paths) {
   const raw = await readJsonSafe(paths.statePath, {});
   const state = raw && typeof raw === "object" ? raw : {};
   return {
-    lang: state.lang === "en" ? "en" : "zh",
+    lang: SUPPORTED_LANGS.has(state.lang) ? state.lang : "zh",
     customPresets: Array.isArray(state.customPresets) ? state.customPresets : [],
     customProjects: Array.isArray(state.customProjects) ? state.customProjects : [],
     projectPresetBindings: state.projectPresetBindings && typeof state.projectPresetBindings === "object" ? state.projectPresetBindings : {}
@@ -29385,10 +29404,9 @@ function buildPresetsList(globalPlugins, persistentState) {
     const resolvedDirs = p2.matchAll ? allDirs : [...new Set(p2.enabledDirs.filter((d2) => installedDirs.has(d2)).concat(installedDirs.has(SELF_PLUGIN_DIR) ? [SELF_PLUGIN_DIR] : []))];
     return {
       id: p2.id,
-      name: p2.name,
-      nameEn: p2.nameEn,
-      description: p2.description,
-      descriptionEn: p2.descriptionEn,
+      name: p2.labels.zh[0],
+      description: p2.labels.zh[1],
+      labels: p2.labels,
       builtin: true,
       enabledDirs: resolvedDirs
     };
@@ -29396,9 +29414,7 @@ function buildPresetsList(globalPlugins, persistentState) {
   const customs = persistentState.customPresets.filter((p2) => p2 && typeof p2.id === "string" && typeof p2.name === "string").map((p2) => ({
     id: p2.id,
     name: p2.name,
-    nameEn: p2.name,
     description: typeof p2.description === "string" ? p2.description : "",
-    descriptionEn: typeof p2.description === "string" ? p2.description : "",
     builtin: false,
     enabledDirs: Array.isArray(p2.enabledDirs) ? p2.enabledDirs.filter((d2) => typeof d2 === "string") : []
   }));
@@ -29734,7 +29750,7 @@ async function setUiPrefs(dataDirOverride, { lang }) {
   return serialized(async () => {
     const paths = getPaths(dataDirOverride);
     const ps = await loadPersistentState(paths);
-    if (lang === "zh" || lang === "en") {
+    if (SUPPORTED_LANGS.has(lang)) {
       ps.lang = lang;
     }
     await savePersistentState(paths, ps);
@@ -30094,7 +30110,7 @@ K3(
     title: "Update UI Preferences",
     description: "Internal UI tool to persist UI language preference.",
     inputSchema: {
-      lang: external_exports.enum(["zh", "en"])
+      lang: external_exports.enum(["zh", "en", "ja", "es", "fr"])
     },
     _meta: APP_ONLY_META
   },

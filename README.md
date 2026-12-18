@@ -2,7 +2,7 @@
 
 An official **MCP App** plugin for **Google Antigravity 2.0** that gives you a visual panel to switch plugins by project, apply one-click global presets, and manage a shared per-project plugin pool — without modifying Antigravity binaries or hand-editing `config.json`.
 
-> **中文简介**：Antigravity 2.0 官方规范 MCP App 可视化插件开关面板，支持按项目勾选 `.agents/plugins.json`、一键切换全局情景预设、管理共享插件池，支持中英文瞬切与原生明暗主题自适应。
+> **中文简介**：Antigravity 2.0 官方规范 MCP App 可视化插件开关面板，支持按项目勾选 `.agents/plugins.json`、一键切换全局情景预设、管理共享插件池，默认中文，支持中文 / English / 日本語 / Español / Français 五语切换与原生明暗主题自适应。
 
 ## Features
 

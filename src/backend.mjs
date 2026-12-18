@@ -13,41 +13,54 @@ export const PROTECTED_POOL_DIRS = new Set(['agy-fast', 'agy-powertools', SELF_P
 export const POOL_CONFIG_PATH = '~/.gemini/plugin-pool';
 
 const SAFE_DIR_RE = /^[a-zA-Z0-9._-]+$/;
+export const SUPPORTED_LANGS = new Set(['zh', 'en', 'ja', 'es', 'fr']);
 
 const BUILTIN_PRESETS = [
   {
     id: 'builtin-minimal',
-    name: '精简底座',
-    nameEn: 'Minimal Base',
-    description: '只保留加速与基础增强，Token 占用最低、缓存命中率最高',
-    descriptionEn: 'Core acceleration & powertools only — lowest context overhead',
+    labels: {
+      zh: ['精简底座', '只保留加速与基础增强，Token 占用最低、缓存命中率最高'],
+      en: ['Minimal Base', 'Core acceleration & powertools only — lowest context overhead'],
+      ja: ['最小構成', '高速化と基本拡張のみ。コンテキスト消費を最小限に抑えます'],
+      es: ['Base Mínima', 'Solo aceleración y herramientas base: menor consumo de contexto'],
+      fr: ['Base Minimale', 'Accélération et outils de base uniquement — surcharge minimale'],
+    },
     builtin: true,
     enabledDirs: ['agy-fast', 'agy-powertools', SELF_PLUGIN_DIR],
   },
   {
     id: 'builtin-coding',
-    name: '工程开发',
-    nameEn: 'Engineering & Dev',
-    description: '编码规划、代码审查、最新文档查询与架构评审',
-    descriptionEn: 'Conductor, Context7, Ponytail, and EGM review suite',
+    labels: {
+      zh: ['工程开发', '编码规划、代码审查、最新文档查询与架构评审'],
+      en: ['Engineering & Dev', 'Conductor, Context7, Ponytail, and EGM review suite'],
+      ja: ['開発・設計', 'Conductor・Context7・Ponytail・EGM レビュー一式'],
+      es: ['Ingeniería y Dev', 'Conductor, Context7, Ponytail y revisión EGM'],
+      fr: ['Ingénierie & Dev', 'Conductor, Context7, Ponytail et revue EGM'],
+    },
     builtin: true,
     enabledDirs: ['agy-fast', 'agy-powertools', SELF_PLUGIN_DIR, 'conductor', 'context7', 'ponytail', 'egm'],
   },
   {
     id: 'builtin-frontend',
-    name: '前端与调试',
-    nameEn: 'Frontend & DevTools',
-    description: '浏览器性能/无障碍/Cookie 调试与框架文档',
-    descriptionEn: 'Chrome DevTools skills, Context7, and Ponytail',
+    labels: {
+      zh: ['前端与调试', '浏览器性能/无障碍/Cookie 调试与框架文档'],
+      en: ['Frontend & DevTools', 'Chrome DevTools skills, Context7, and Ponytail'],
+      ja: ['フロント・デバッグ', 'Chrome DevTools・Context7・Ponytail'],
+      es: ['Frontend y DevTools', 'Habilidades de Chrome DevTools, Context7 y Ponytail'],
+      fr: ['Frontend & DevTools', 'Outils Chrome DevTools, Context7 et Ponytail'],
+    },
     builtin: true,
     enabledDirs: ['agy-fast', 'agy-powertools', SELF_PLUGIN_DIR, 'chrome-devtools-plugin', 'context7', 'ponytail'],
   },
   {
     id: 'builtin-research',
-    name: '科研与写作',
-    nameEn: 'Research & Obsidian',
-    description: '学术文献检索、引用核查、Obsidian 笔记与文档审校',
-    descriptionEn: 'Scientific literature, Obsidian, and EGM document review',
+    labels: {
+      zh: ['科研与写作', '学术文献检索、引用核查、Obsidian 笔记与文档审校'],
+      en: ['Research & Obsidian', 'Scientific literature, Obsidian, and EGM document review'],
+      ja: ['研究・執筆', '学術文献検索・引用チェック・Obsidian・EGM 文書レビュー'],
+      es: ['Investigación y Obsidian', 'Literatura científica, Obsidian y revisión documental EGM'],
+      fr: ['Recherche & Obsidian', 'Littérature scientifique, Obsidian et revue documentaire EGM'],
+    },
     builtin: true,
     enabledDirs: [
       'agy-fast',
@@ -61,19 +74,25 @@ const BUILTIN_PRESETS = [
   },
   {
     id: 'builtin-workspace',
-    name: '知识库与办公',
-    nameEn: 'Obsidian & Google',
-    description: 'Obsidian 仓库、Google Drive、Gmail 与 Gemini API 开发',
-    descriptionEn: 'Obsidian, Google Drive, Gmail, and Gemini API tools',
+    labels: {
+      zh: ['知识库与办公', 'Obsidian 仓库、Google Drive、Gmail 与 Gemini API 开发'],
+      en: ['Obsidian & Google', 'Obsidian, Google Drive, Gmail, and Gemini API tools'],
+      ja: ['ナレッジ・Google連携', 'Obsidian・Google Drive・Gmail・Gemini API ツール'],
+      es: ['Obsidian y Google', 'Herramientas de Obsidian, Google Drive, Gmail y Gemini API'],
+      fr: ['Obsidian & Google', 'Outils Obsidian, Google Drive, Gmail et Gemini API'],
+    },
     builtin: true,
     enabledDirs: ['agy-fast', 'agy-powertools', SELF_PLUGIN_DIR, 'obsidian', 'gdrive', 'gmail', 'gemini-api'],
   },
   {
     id: 'builtin-all',
-    name: '全量开启',
-    nameEn: 'All Installed',
-    description: '启用当前全局目录下的全部已安装插件',
-    descriptionEn: 'Enable every plugin installed in global directory',
+    labels: {
+      zh: ['全量开启', '启用当前全局目录下的全部已安装插件'],
+      en: ['All Installed', 'Enable every plugin installed in global directory'],
+      ja: ['すべて有効', 'グローバルディレクトリ内の全プラグインを有効化'],
+      es: ['Todo Activado', 'Activa todos los plugins instalados en el directorio global'],
+      fr: ['Tout Activer', 'Active tous les plugins installés dans le dossier global'],
+    },
     builtin: true,
     matchAll: true,
     enabledDirs: [],
@@ -220,7 +239,7 @@ async function loadPersistentState(paths) {
   const raw = await readJsonSafe(paths.statePath, {});
   const state = raw && typeof raw === 'object' ? raw : {};
   return {
-    lang: state.lang === 'en' ? 'en' : 'zh',
+    lang: SUPPORTED_LANGS.has(state.lang) ? state.lang : 'zh',
     customPresets: Array.isArray(state.customPresets) ? state.customPresets : [],
     customProjects: Array.isArray(state.customProjects) ? state.customProjects : [],
     projectPresetBindings:
@@ -612,10 +631,9 @@ function buildPresetsList(globalPlugins, persistentState) {
       : [...new Set(p.enabledDirs.filter((d) => installedDirs.has(d)).concat(installedDirs.has(SELF_PLUGIN_DIR) ? [SELF_PLUGIN_DIR] : []))];
     return {
       id: p.id,
-      name: p.name,
-      nameEn: p.nameEn,
-      description: p.description,
-      descriptionEn: p.descriptionEn,
+      name: p.labels.zh[0],
+      description: p.labels.zh[1],
+      labels: p.labels,
       builtin: true,
       enabledDirs: resolvedDirs,
     };
@@ -626,9 +644,7 @@ function buildPresetsList(globalPlugins, persistentState) {
     .map((p) => ({
       id: p.id,
       name: p.name,
-      nameEn: p.name,
       description: typeof p.description === 'string' ? p.description : '',
-      descriptionEn: typeof p.description === 'string' ? p.description : '',
       builtin: false,
       enabledDirs: Array.isArray(p.enabledDirs) ? p.enabledDirs.filter((d) => typeof d === 'string') : [],
     }));
@@ -1002,7 +1018,7 @@ export async function setUiPrefs(dataDirOverride, { lang }) {
   return serialized(async () => {
     const paths = getPaths(dataDirOverride);
     const ps = await loadPersistentState(paths);
-    if (lang === 'zh' || lang === 'en') {
+    if (SUPPORTED_LANGS.has(lang)) {
       ps.lang = lang;
     }
     await savePersistentState(paths, ps);

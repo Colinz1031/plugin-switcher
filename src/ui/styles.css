@@ -605,6 +605,11 @@ input[type="text"]:focus, select:focus {
   min-width: 160px;
 }
 
+select.lang-select {
+  padding: 3px 8px;
+  font-size: 11.5px;
+}
+
 .inline-form {
   display: flex;
   flex-wrap: wrap;
